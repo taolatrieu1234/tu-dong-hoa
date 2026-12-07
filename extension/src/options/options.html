@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>taolatrieu1234 - Cài đặt</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>taolatrieu1234 — Cài đặt</h1>
+          <p class="subtitle">
+            Cấu hình Gemini API Key, số bước thực thi liên tiếp và chốt chặn an toàn.
+          </p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>1. Gemini API</h2>
+        <p class="hint">
+          API Key chỉ lưu cục bộ trong <code>chrome.storage.local</code> và chỉ được gọi từ Background Service Worker.
+          Hệ thống tự động fallback ngầm qua chuỗi model dự phòng nếu model chính gặp quá tải.
+        </p>
+
+        <label class="field">
+          <span>Gemini API Key</span>
+          <div class="row">
+            <input
+              id="geminiApiKey"
+              type="password"
+              placeholder="AIza..."
+              autocomplete="off"
+            />
+            <button id="toggleKeyBtn" type="button" class="btn secondary">Hiện</button>
+          </div>
+        </label>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Thời gian Cooldown khi model quá tải (ms)</span>
+            <input id="modelCooldownMs" type="number" min="5000" step="1000" />
+          </label>
+          <label class="field">
+            <span>Timeout mỗi lượt gọi API (ms)</span>
+            <input id="requestTimeoutMs" type="number" min="3000" step="1000" />
+          </label>
+        </div>
+
+        <div class="row">
+          <button id="testApiBtn" type="button" class="btn secondary">
+            Kiểm tra kết nối API
+          </button>
+          <span id="testApiStatus" class="status-inline"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Tác vụ đa bước &amp; An toàn</h2>
+        <label class="field">
+          <span>Số bước thực thi liên tiếp tối đa mỗi yêu cầu (1 - 15)</span>
+          <input id="maxAgentSteps" type="number" min="1" max="15" step="1" />
+        </label>
+
+        <label class="checkbox">
+          <input id="safetyConfirmEnabled" type="checkbox" />
+          <span>
+            <strong>Bật Safety Confirmation Gate:</strong> Bắt buộc hỏi xác nhận trước các thao tác rủi ro
+            (xóa, gửi, đăng xuất, thanh toán, đặt hàng) và luôn khóa tự động nhập ô mật khẩu.
+          </span>
+        </label>
+      </section>
+
+      <footer class="actions-bar">
+        <button id="saveBtn" type="button" class="btn primary">Lưu cấu hình</button>
+        <button id="resetBtn" type="button" class="btn secondary">Khôi phục mặc định</button>
+        <span id="saveStatus" class="status-inline"></span>
+      </footer>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

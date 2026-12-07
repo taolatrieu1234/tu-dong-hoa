@@ -1,0 +1,10 @@
+{
+  "name": "taolatrieu1234",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome Extension MV3 dieu khien trinh duyet bang giong noi su dung Gemini API va Fallback da tang",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

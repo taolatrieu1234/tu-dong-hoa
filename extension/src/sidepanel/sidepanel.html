@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>taolatrieu1234</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="dot" id="statusDot"></span>
+          <strong>taolatrieu1234</strong>
+        </div>
+        <button id="openOptionsBtn" class="icon-btn" title="Cài đặt">⚙ Cài đặt</button>
+      </header>
+
+      <div id="apiWarning" class="banner warning hidden">
+        Chưa nhập Gemini API Key. Hãy mở Cài đặt để thêm key (lệnh đơn Fast Path vẫn chạy bình thường).
+      </div>
+
+      <section class="panel command-card">
+        <form id="commandForm" class="command-form">
+          <textarea
+            id="commandInput"
+            rows="3"
+            placeholder="Nhập yêu cầu 1 bước hoặc nhiều bước liên tiếp...&#10;Ví dụ: Mở YouTube, tìm kênh MixiGaming, vào kênh rồi chuyển sang tab Video"
+          ></textarea>
+          <div class="mode-row">
+            <button id="runBtn" class="btn primary full" type="submit">
+              ▶ Chạy tác vụ
+            </button>
+            <button id="stopCmdBtn" class="btn danger" type="button" title="Dừng tác vụ đang chạy">
+              Dừng
+            </button>
+          </div>
+        </form>
+        <p class="hint">Nhấn <code>Enter</code> để chạy • <code>Shift+Enter</code> để xuống dòng • <code>Alt+Shift+V</code> mở bảng</p>
+      </section>
+
+      <section id="confirmCard" class="panel confirm-card hidden">
+        <div class="confirm-title">⚠ Cần xác nhận thao tác rủi ro</div>
+        <p id="confirmReason" class="confirm-reason"></p>
+        <div class="mode-row">
+          <button id="confirmYesBtn" class="btn primary" type="button">
+            Xác nhận tiếp tục
+          </button>
+          <button id="confirmNoBtn" class="btn danger" type="button">
+            Hủy bỏ
+          </button>
+        </div>
+      </section>
+
+      <section id="summaryCard" class="panel summary-card hidden">
+        <div class="section-head">
+          <span>Kết quả / Tóm tắt trang</span>
+          <button id="closeSummaryBtn" class="link-btn" type="button">Ẩn</button>
+        </div>
+        <div id="summaryText" class="summary-text"></div>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="section-head">
+          <span>Tiến trình thực thi</span>
+          <button id="clearLogBtn" class="link-btn" type="button">Xóa nhật ký</button>
+        </div>
+        <ul id="logList" class="log-list"></ul>
+      </section>
+    </div>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
